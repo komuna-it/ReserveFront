@@ -27,6 +27,21 @@ export class SettingsFacade {
     });
   }
 
+  getPublicSettings() {
+    this.api.getPublicSettings().subscribe({
+      next: (response) => {
+        this.settingsStore.settings.set(response);
+        if (isDevMode()) {
+          console.log('downloaded public settings:');
+          console.table(response);
+        }
+      },
+      error: (e) => {
+        console.error('error downloading public settings', e);
+      },
+    });
+  }
+
   getSetting(keys: Set<string>) {
     this.api.getSetting(keys).subscribe({
       next: (response) => {

@@ -25,6 +25,10 @@ export class SettingsApi {
     return this.http.get<Setting[]>(`${this.apiUrl}/settings`, { params });
   }
 
+  getPublicSettings(): Observable<Setting[]> {
+    return this.http.get<Setting[]>(`${this.apiUrl}/settings/public `, {});
+  }
+
   getSetting(keys: Set<string>): Observable<Setting[]> {
     let params = new HttpParams();
 
