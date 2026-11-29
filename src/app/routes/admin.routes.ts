@@ -54,6 +54,13 @@ export const ADMIN_ROUTES: Routes = [
             (m) => m.StatisticsComponent,
           ),
       },
+      {
+        path: 'google-calendar',
+        loadComponent: () =>
+          import('../pages/admin/components/google-calendar/google-calendar').then(
+            (m) => m.GoogleCalendar,
+          ),
+      },
     ],
   },
 ];

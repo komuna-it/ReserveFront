@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, isDevMode, OnInit } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
 
 import { SettingsFacade } from '../../settings/settingsFacade';
@@ -28,9 +28,11 @@ export class ContactPage implements OnInit {
   );
 
   ngOnInit(): void {
-    this.settingsFacade.getSettings(
-      new Set([SettingKey.CONTACT_EMAIL, SettingKey.CONTACT_PHONE]),
-      false,
-    );
+    this.settingsFacade.getPublicSettings();
+    if (isDevMode()) {
+      console.log('ContactPage initialized getPublicSettings');
+      console.log('Email:', this.email());
+      console.log('Phone:', this.phone());
+    }
   }
 }

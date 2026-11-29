@@ -446,7 +446,6 @@
     "PRICE": "Cena",
     "IS_RECORDING_ALLOWED": "Nagrywanie"
   },
-{
   "STATISTICS": {
     "TITLE": "Statistics",
     "SUBTITLE": "Daily reservations and earnings",
@@ -469,5 +468,28 @@
     "EARNINGS": "Earnings",
     "NO_DATA": "No data for the selected period.",
     "ALL_ROOMS": "All rooms"
+  },
+  "GOOGLE_CALENDAR": {
+    "TITLE": "Google Calendar",
+    "DESCRIPTION": "Manage your Google Calendar integration.",
+    "CARD_TITLE": "Google Calendar integration",
+    "CARD_DESCRIPTION": "Automatically add reservations to Google Calendar.",
+    "LOADING": "Checking connection...",
+    "CONNECTED": "Google account connected",
+    "CONNECTED_DESCRIPTION": "Reservations will be synchronized with the connected calendar.",
+    "DISCONNECTED": "Google account not connected",
+    "DISCONNECTED_DESCRIPTION": "Connect a Google account to synchronize reservations.",
+    "CONNECT": "Connect Google account",
+    "CONNECTING": "Redirecting...",
+    "DISCONNECT": "Disconnect account",
+    "DISCONNECTING": "Disconnecting...",
+    "CONFIRM_DISCONNECT_TITLE": "Are you sure you want to disconnect the account?",
+    "CONFIRM_DISCONNECT_DESCRIPTION": "New reservations will no longer be synchronized with Google Calendar.",
+    "CONFIRM_DISCONNECT": "Disconnect account",
+    "INFO_TITLE": "How does the integration work?",
+    "INFO_DESCRIPTION": "After connecting an account, new reservations will automatically be added to the primary Google Calendar. Disconnecting the account will stop synchronization of new reservations.",
+    "ERROR_LOAD_STATUS": "Could not load Google connection status.",
+    "ERROR_CONNECT": "Could not start Google account connection.",
+    "ERROR_DISCONNECT": "Could not disconnect the Google account."
   }
 }

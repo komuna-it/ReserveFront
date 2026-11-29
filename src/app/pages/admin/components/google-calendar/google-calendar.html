@@ -1,0 +1,157 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <div>
+    <h1 class="text-2xl font-bold text-white">
+      {{ 'GOOGLE_CALENDAR.TITLE' | transloco }}
+    </h1>
+    <p class="text-slate-400 mt-2">
+      {{ 'GOOGLE_CALENDAR.DESCRIPTION' | transloco }}
+    </p>
+  </div>
+
+  <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 space-y-6">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 48 48" class="w-8 h-8">
+          <path
+            fill="#4285F4"
+            d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.5Z"
+          />
+          <path
+            fill="#34A853"
+            d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7A20 20 0 0 0 6.3 14.7Z"
+          />
+          <path
+            fill="#FBBC05"
+            d="M24 44c5.4 0 10.1-2.1 13.5-5.5l-6.2-5.2A12 12 0 0 1 12 28l-6.6 5.1A20 20 0 0 0 24 44Z"
+          />
+          <path
+            fill="#EA4335"
+            d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4 5.3l6.2 5.2C41.1 34.9 44 29.8 44 24c0-1.2-.1-2.4-.4-3.5Z"
+          />
+        </svg>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-white">
+          {{ 'GOOGLE_CALENDAR.CARD_TITLE' | transloco }}
+        </h2>
+        <p class="text-sm text-slate-400">
+          {{ 'GOOGLE_CALENDAR.CARD_DESCRIPTION' | transloco }}
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-700"></div>
+
+    @if (loading()) {
+      <div class="flex items-center gap-3 text-slate-400">
+        <div
+          class="w-5 h-5 border-2 border-slate-500 border-t-emerald-400 rounded-full animate-spin"
+        ></div>
+        <span>{{ 'GOOGLE_CALENDAR.LOADING' | transloco }}</span>
+      </div>
+    } @else {
+      <div class="flex items-center justify-between gap-4 flex-wrap">
+        <div class="flex items-center gap-3">
+          @if (connected()) {
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <div>
+              <p class="text-emerald-400 font-semibold">
+                {{ 'GOOGLE_CALENDAR.CONNECTED' | transloco }}
+              </p>
+              <p class="text-sm text-slate-400">
+                {{ 'GOOGLE_CALENDAR.CONNECTED_DESCRIPTION' | transloco }}
+              </p>
+            </div>
+          } @else {
+            <span class="w-3 h-3 rounded-full bg-slate-500"></span>
+            <div>
+              <p class="text-slate-300 font-semibold">
+                {{ 'GOOGLE_CALENDAR.DISCONNECTED' | transloco }}
+              </p>
+              <p class="text-sm text-slate-400">
+                {{ 'GOOGLE_CALENDAR.DISCONNECTED_DESCRIPTION' | transloco }}
+              </p>
+            </div>
+          }
+        </div>
+
+        @if (connected()) {
+          <button
+            type="button"
+            (click)="confirmDisconnect()"
+            [disabled]="disconnecting()"
+            class="px-5 py-2.5 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50"
+          >
+            {{ 'GOOGLE_CALENDAR.DISCONNECT' | transloco }}
+          </button>
+        } @else {
+          <button
+            type="button"
+            (click)="connect()"
+            [disabled]="connecting()"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors disabled:opacity-50"
+          >
+            @if (connecting()) {
+              {{ 'GOOGLE_CALENDAR.CONNECTING' | transloco }}
+            } @else {
+              {{ 'GOOGLE_CALENDAR.CONNECT' | transloco }}
+            }
+          </button>
+        }
+      </div>
+    }
+
+    @if (showDisconnectConfirmation()) {
+      <div class="border border-red-500/30 bg-red-500/5 rounded-xl p-4 space-y-4">
+        <div>
+          <p class="text-white font-semibold">
+            {{ 'GOOGLE_CALENDAR.CONFIRM_DISCONNECT_TITLE' | transloco }}
+          </p>
+          <p class="text-sm text-slate-400 mt-1">
+            {{ 'GOOGLE_CALENDAR.CONFIRM_DISCONNECT_DESCRIPTION' | transloco }}
+          </p>
+        </div>
+
+        <div class="flex justify-end gap-3">
+          <button
+            type="button"
+            (click)="cancelDisconnect()"
+            [disabled]="disconnecting()"
+            class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-700 transition-colors"
+          >
+            {{ 'COMMON.CANCEL' | transloco }}
+          </button>
+
+          <button
+            type="button"
+            (click)="disconnect()"
+            [disabled]="disconnecting()"
+            class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white transition-colors disabled:opacity-50"
+          >
+            @if (disconnecting()) {
+              {{ 'GOOGLE_CALENDAR.DISCONNECTING' | transloco }}
+            } @else {
+              {{ 'GOOGLE_CALENDAR.CONFIRM_DISCONNECT' | transloco }}
+            }
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (error(); as errorKey) {
+      <div class="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+        {{ errorKey | transloco }}
+      </div>
+    }
+  </div>
+
+  <div class="bg-slate-800/50 border border-slate-700/70 rounded-xl p-5">
+    <h3 class="text-white font-semibold mb-2">
+      {{ 'GOOGLE_CALENDAR.INFO_TITLE' | transloco }}
+    </h3>
+    <p class="text-sm text-slate-400">
+      {{ 'GOOGLE_CALENDAR.INFO_DESCRIPTION' | transloco }}
+    </p>
+  </div>
+</div>

@@ -473,5 +473,28 @@
     "EARNINGS": "Przychody",
     "NO_DATA": "Brak danych dla wybranego zakresu.",
     "ALL_ROOMS": "Wszystkie sale"
+  },
+  "GOOGLE_CALENDAR": {
+    "TITLE": "Google Calendar",
+    "DESCRIPTION": "Zarządzaj integracją z Google Calendar.",
+    "CARD_TITLE": "Integracja z Google Calendar",
+    "CARD_DESCRIPTION": "Automatyczne dodawanie rezerwacji do kalendarza Google.",
+    "LOADING": "Sprawdzanie połączenia...",
+    "CONNECTED": "Konto Google jest połączone",
+    "CONNECTED_DESCRIPTION": "Rezerwacje będą synchronizowane z podłączonym kalendarzem.",
+    "DISCONNECTED": "Konto Google nie jest połączone",
+    "DISCONNECTED_DESCRIPTION": "Połącz konto Google, aby synchronizować rezerwacje.",
+    "CONNECT": "Połącz konto Google",
+    "CONNECTING": "Przekierowywanie...",
+    "DISCONNECT": "Odłącz konto",
+    "DISCONNECTING": "Odłączanie...",
+    "CONFIRM_DISCONNECT_TITLE": "Czy na pewno chcesz odłączyć konto?",
+    "CONFIRM_DISCONNECT_DESCRIPTION": "Nowe rezerwacje nie będą już synchronizowane z Google Calendar.",
+    "CONFIRM_DISCONNECT": "Odłącz konto",
+    "INFO_TITLE": "Jak działa integracja?",
+    "INFO_DESCRIPTION": "Po podłączeniu konta nowe rezerwacje będą automatycznie dodawane do głównego kalendarza Google. Odłączenie konta zatrzyma synchronizację kolejnych rezerwacji.",
+    "ERROR_LOAD_STATUS": "Nie udało się pobrać statusu połączenia z Google.",
+    "ERROR_CONNECT": "Nie udało się rozpocząć łączenia z Google.",
+    "ERROR_DISCONNECT": "Nie udało się odłączyć konta Google."
   }
 }
